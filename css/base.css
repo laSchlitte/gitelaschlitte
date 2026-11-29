@@ -280,8 +280,9 @@ p + p { margin-top: 0.9rem; }
 .montagnes {
     height: clamp(140px, 28vw, 380px);
     margin-top: 2rem;
-    background: url("../img/flat-mountains.svg") center bottom / 100% 190% no-repeat;
+    background: url("../img/flat-mountains.svg") center bottom / cover no-repeat;
 }
+
 .site-footer {
     background: var(--vert);
     color: #fff;
