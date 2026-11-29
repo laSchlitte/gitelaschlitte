@@ -1,0 +1,80 @@
+/* Page « À vélo » : complète base.css (panel, cartes, carte-info, equip, titre-section, etc.)
+   Uniquement ce qui n'existe pas déjà. */
+
+.velo-intro { margin-bottom: 1.5rem; max-width: 70ch; }
+.velo-sous-titre { text-align: center; margin: 2.5rem 0 0.5rem; }
+
+/* Bouton contour vert sur fond vert clair (comme les boutons des autres pages) */
+.btn-contour { color: var(--vert); border-color: var(--vert); }
+.btn-contour:hover { background: var(--vert); color: #fff; }
+
+/* Bloc texte + photo (même principe que « Le Gîte ») */
+.bloc { display: grid; gap: 1.25rem; align-items: center; }
+@media (min-width: 820px) {
+    .bloc { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .bloc--inverse .velo-photo { order: -1; }
+}
+.bloc:has(.velo-photo[hidden]) { grid-template-columns: 1fr; }
+.bloc__texte ul, .velo-magasin ul { list-style: disc; padding-left: 1.2rem; margin-block: 0.75rem; }
+.bloc__texte li + li, .velo-magasin li + li { margin-top: 0.3rem; }
+
+.velo-photo { margin: 0; }
+.velo-photo[hidden] { display: none; }
+.velo-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.velo-photo--large { display: flex; justify-content: center; margin: 1.5rem 0; }
+.velo-photo--large img { width: 100%; max-width: 440px; border: 6px solid #fff; border-radius: 15px; }
+/* Équipements vélo : mêmes .equip que le site, avec une icône à la place du SVG */
+.velo-equip { margin-top: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.equip i { font-size: 3rem; line-height: 1; }
+
+/* Carte du tracé (même cadre que la carte Google de l'accueil) */
+.velo-carte {
+    height: 24rem;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    border: 6px solid #fff;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+}
+.velo-carte .btn { color: var(--vert); border-color: var(--vert); }
+.velo-carte .btn:hover { background: var(--vert); color: #fff; }
+.velo-carte p { font-size: 0.9rem; margin-top: 0.75rem; }
+.velo-carte.is-map { display: block; padding: 0; }
+@media (min-width: 820px) { .velo-carte { height: 30rem; } }
+.velo-aide { margin-top: 0.5rem; font-size: 0.92rem; }
+.velo-marqueur {
+    display: grid; place-items: center; width: 1.6rem; height: 1.6rem;
+    border-radius: 50%; border: 2px solid #fff; color: #fff; font-size: 0.8rem; font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.velo-marqueur--depart { background: var(--vert); }
+.velo-marqueur--arrivee { background: var(--bois); }
+
+/* Chiffres et profil */
+.velo-chiffres { margin-top: 1.25rem; display: grid; gap: 1rem; }
+.velo-stats { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.velo-stats > div { padding: 0.75rem 1rem; background: rgba(0, 0, 0, 0.18); border-radius: 12px; }
+.velo-stats dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; }
+.velo-stats dd { font-weight: 700; }
+.velo-profil svg { display: block; width: 100%; height: auto; }
+.velo-profil .p-zone { fill: rgba(255, 255, 255, 0.25); }
+.velo-profil .p-ligne { fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.velo-profil .p-axe { stroke: #fff; opacity: 0.4; }
+.velo-profil text { fill: #fff; font-size: 11px; }
+
+/* Sports Passion, documentation */
+.velo-magasin { display: grid; gap: 1rem; align-items: start; }
+.velo-magasin > i { font-size: 2.8rem; line-height: 1; }
+@media (min-width: 600px) { .velo-magasin { grid-template-columns: auto 1fr; gap: 1.5rem; } }
+
+.velo-types .carte-info p { font-size: 0.98rem; }
+.velo-venir .panel { display: flex; flex-direction: column; gap: 0.75rem; }
+.velo-venir .panel p:last-child { margin-top: auto; }
+
+.velo-final { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+.bloc--seul { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; text-align: center; }
